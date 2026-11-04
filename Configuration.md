@@ -1,0 +1,167 @@
+# Configuration
+
+## Config files
+
+| Version / Loader | Server/common config | Client config | In-game editor |
+|---|---|---|---|
+| 🟦 1.20.1 **Forge** | `config/overgeared-common.toml` | `config/overgeared-client.toml` | ✅ Mods → Overgeared → Config (includes a blacklist editor) |
+| 🟦 1.20.1 **Fabric** | `config/overgeared-server.json` | `config/overgeared-client.json` | ❌ Edit the file |
+| 🟩 1.21.1 **NeoForge** | `config/overgeared-common.toml` | `config/overgeared-client.toml` | ❌ Edit the file |
+| 🟩 1.21.1 **Fabric** | `config/overgeared-common.toml` | `config/overgeared-client.toml` | ❌ Edit the file |
+
+On 1.21.1 both loaders use the same TOML format, and the files are watched and reloaded when you save them. On 🟦 Fabric 1.20.1 the keys are the same, but the file is JSON.
+
+Values marked **🟦** or **🟩** exist only in that version. Everything else is in both.
+
+---
+
+## General Configs
+| Key | Default | Description |
+|---|---|---|
+| `enableModTooltips` | `true` | Show the mod's custom tooltips |
+| `enableCreativeTabItems` 🟦 | `true` | Also add the mod's items to vanilla creative tabs |
+| `requireCrouchForForgingGrinding` 🟩 | `true` | Require sneaking to start or cancel forging and grindstone polishing |
+
+## Anvil Conversion
+| Key | Default | Description |
+|---|---|---|
+| `enableStoneToAnvil` | `true` | Sneak and right-click stone with a hammer to make a Stone Smithing Anvil |
+| `enableAnvilToSmithing` | `true` | Sneak and right-click a vanilla anvil to make a Smithing Anvil |
+| `enableBlueprintForging` | `true` | Require blueprints for higher quality |
+| `enableTieredHammerForging` | `false` | Anvils only accept hammers of their tier |
+| `enableTierA` | `false` | Enable the Tier A Smithing Anvil |
+| `enableTierB` | `false` | Enable the Tier B Smithing Anvil |
+
+## Stone Smithing Anvil
+| Key | Default | Description |
+|---|---|---|
+| `max_uses` | `64` | Crafts before it breaks (`0` means it never breaks) |
+| `enableAnvilToStone` | `true` | Turns into cobblestone after falling |
+
+## Heated Items
+| Key | Default | Description |
+|---|---|---|
+| `heatedItemCooldownTicks` | `1200` | Ticks before a heated item cools by itself |
+| `coolingBlockEntityBlacklist` 🟩 | `["minecraft:furnace", "minecraft:blast_furnace"]` | Block entities whose contents don't cool |
+
+## Arrow Fletching Settings
+| Key | Default | Description |
+|---|---|---|
+| `enableFletchingRecipes` | `true` | Fletching station, its recipes and its tab |
+| `enableDragonBreathRecipe` | `true` | Brewing recipe for Dragon's Breath |
+| `enableTipping` | `true` | Tip arrows by hand with potions |
+| `enableUpgradeArrowTipping` | `true` | Allow tipping iron, steel and diamond arrows |
+| `maxPotionTipping` | `8` | Arrows per potion bottle |
+
+## Minigame Common Settings
+| Key | Default | Description |
+|---|---|---|
+| `enableMinigame` | `true` | The forging minigame |
+| `ingredientsDefineQuality` | `true` | Result quality can't be better than the best ingredient |
+| `masterQualityChance` | `0.05` | Chance for a Perfect result to become Master |
+| `masterFromIngredientChance` | `0.5` | Chance for a Master ingredient to give a Master result |
+| `maxAnvilDistance` | `100` | Distance before the minigame resets (🟩 `0` turns the check off) |
+| `enableAuthorTooltips` | `true` | Add "Made by &lt;player&gt;" |
+| `perfectQualityScore` | `0.9` | Minimum score for Perfect |
+| `expertQualityScore` | `0.6` | Minimum score for Expert |
+| `wellQualityScore` | `0.3` | Minimum score for Well |
+
+### Minigame difficulty profiles
+Each section has the keys `zoneStartingSize`, `zoneShrinkFactor`, `minPerfectZone`, `arrowSpeed`, `arrowSpeedIncrease` and `maxArrowSpeed`.
+
+| Section | Starting zone | Shrink | Min perfect | Speed | +Speed per hit | Max speed |
+|---|---|---|---|---|---|---|
+| Default (No Blueprint) | 20 | 0.9 | 8 | 2.0 | 0.6 | 8.0 |
+| Poorly Forged | 30 | 0.9 | 15 | 1.5 | 0.5 | 4.0 |
+| Well Forged | 20 | 0.8 | 12 | 2.0 | 0.7 | 5.0 |
+| Expertly Forged | 18 | 0.8 | 10 | 2.5 | 0.85 | 6.0 |
+| Perfectly Forged | 15 | 0.8 | 10 | 3.0 | 1.0 | 7.0 |
+| Masterwork | 12 | 0.7 | 8 | 3.5 | 1.2 | 8.0 |
+
+## Durability & Grinding
+| Key | Default | Description |
+|---|---|---|
+| `durability` | `1.0` | Global durability multiplier |
+| `base_durability_blacklist` | flint and steel, … | Items or `#tags` skipped by the multiplier |
+| `grindingToggle` | `true` | Repair durability on a grindstone |
+| `grindingBlacklist` | elytra, wooden tongs, fired tool cast | Items or `#tags` that can't be repaired by grinding |
+| `durabilityReduce` | `0.05` | Max-durability loss per grind |
+| `damageRestore` | `0.1` | Durability restored per grind |
+
+## Quality Failure Chances
+| Key | Default |
+|---|---|
+| `failOnWellQualityChance` | `0.1` |
+| `failOnExpertQualityChance` | `0.05` |
+
+(A Poor result always fails if the recipe has a `result_failed`.)
+
+## Blueprint & Tool Types
+| Key | Default | Description |
+|---|---|---|
+| `availableToolTypes` | `sword, axe, pickaxe, shovel, hoe` | Blueprint types. Add a `tooltype.overgeared.<id>` translation for each new one. |
+| `hiddenToolTypes` | `[]` | Types that exist but don't show in the Drafting Table |
+| `expertAboveIncreaseBlueprintToggle` | `true` | Only Expert or better counts toward blueprint progress |
+| `perfectBlueprintUpgradeToMaster` | `false` | Allow Perfect blueprints to reach Master |
+| `perfectMaxUse` | 🟦 `40` / 🟩 `50` | Uses from Perfect to Master |
+| `expertMaxUse` | `20` | Uses from Expert to Perfect |
+| `wellMaxUse` | `10` | Uses from Well to Expert |
+| `poorMaxUse` | `5` | Uses from Poor to Well |
+
+## Durability Bonuses / Mining Speed Bonuses
+| Quality | Durability (`<q>DurabilityBonus`) | Mining speed (`<q>MiningSpeedBonus`) |
+|---|---|---|
+| master | 1.6 | 1.5 |
+| perfect | 1.5 | 1.3 |
+| expert | 1.3 | 1.15 |
+| well | 1.0 | 1.0 |
+| poor | 0.7 | 0.7 |
+
+## Item Break Chance
+| Key | Default |
+|---|---|
+| `enableQualityBreakSystem` | `true` |
+| `qualityBreakBlacklist` 🟦 | flint and steel, fired tool cast |
+| `breakChancePoor` | `1.0` |
+| `breakChanceWell` | `0.5` |
+| `breakChanceExpert` | `0.75` |
+| `breakChancePerfect` | `0.0` |
+| `breakChanceMaster` | `0.0` |
+
+## Knapping Settings
+| Key | Default | Description |
+|---|---|---|
+| `useFlintGetRock` | `true` | Flint on stone gives rocks |
+| `rockDroppingChance` | `0.1` | Rock drop chance |
+| `flintBreakingChance` | `0.1` | Flint break chance |
+
+On 🟦 1.20.1 these are explicitly **fallbacks** used only when no `rock_interactions` datapack entry loads. The default datapack values are 0.30 and 0.15.
+
+## Loot Quality
+| Key | Default |
+|---|---|
+| `enableLootQuality` | `true` |
+| `enableMobDropQuality` | `true` |
+| `weightPoorQuality` | `50` |
+| `weightWellQuality` | `30` |
+| `weightExpertQuality` | `10` |
+| `weightPerfectQuality` | `5` |
+| `weightMasterQuality` | `1` |
+
+## Casting
+| Key | Default | Description |
+|---|---|---|
+| `castingToggle` | `true` | Turn casting on or off |
+| `firedCastDurability` | `5` | Uses of a Clay Tool Cast |
+| `castingToolTypes` | `[sword,18] [pickaxe,27] [axe,27] [shovel,9] [hoe,18] [hammer,18]` | `[tool_type, capacity in nuggets]` |
+| `materialTypes` 🟦 | `iron, gold, copper, steel` | Valid casting materials |
+| `materialSetting` | iron, gold, copper, steel and silver nuggets, ingots and blocks | `[item_or_#tag, material, value]`. 🟦 uses `#forge:` tags, 🟩 uses `#c:` tags |
+
+---
+
+## Client config
+| Section | Key | Default | Description |
+|---|---|---|---|
+| Minigame Config | `overlayHeight` | `55` | Vertical position of the minigame HUD |
+| Minigame Config | `PopupVisible` | `true` | Show PERFECT, GOOD and MISS popups |
+| Anvil Config | `enableRecipeBookAnvils` | `true` | Recipe book button on smithing anvils |
