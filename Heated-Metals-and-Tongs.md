@@ -45,7 +45,7 @@ A heated item turns back into its cooled form (for example Heated Iron Ingot to 
 - **right-click a water cauldron** while holding it; or
 - **wait**. Items cool after `heatedItemCooldownTicks` (1200 ticks, or 60 seconds) in an inventory or on the ground.
 
-🟦 **1.20.1:** The tooltip shows a *"Cools in Xs"* countdown.
+The tooltip shows a *"Cools in Xs"* countdown once the item has started cooling (in an inventory, container or on the ground). The countdown doesn't appear in JEI/EMI or for items held in Creative mode.
 
 🟩 **1.21.1:** Items also cool inside **containers**, except block entities listed in `coolingBlockEntityBlacklist` (by default the Furnace and Blast Furnace, so they don't cool while being heated).
 
