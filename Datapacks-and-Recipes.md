@@ -156,8 +156,8 @@ Fletching Station recipe.
 |---|---|
 | `overgeared:crafting_shapeless` | Shapeless recipe that carries quality and maker from parts, and rejects unpolished or heated parts. Used for head + stick. |
 | `overgeared:crafting_cloning` | Blueprint copying |
-| `overgeared:crafting_cast` | Clay or nether-brick cast pattern |
-| `overgeared:crafting_initial_cast` | 🟦 Adding materials to a cast in the crafting grid |
+| `overgeared:crafting_initial_cast` | Clay or nether-brick cast pattern (making a new cast) |
+| `overgeared:crafting_cast` | Adding materials to a cast in the crafting grid |
 | `overgeared:nbt_smelting` / `nbt_blasting` | Cooking that keeps the item's data (used to fire unfired casts) |
 | `overgeared:nbt_add_smelting` / `nbt_add_blasting` / `nbt_add_campfire_cooking` 🟦 | Cooking that adds data to the result |
 | `overgeared:campfire_heating` 🟩 | Heating items on a campfire |

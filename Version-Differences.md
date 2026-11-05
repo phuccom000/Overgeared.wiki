@@ -25,8 +25,8 @@ Overgeared is built for **Minecraft 1.20.1** and **Minecraft 1.21.1**, each on t
 - **🟩 1.21.1:** New option `requireCrouchForForgingGrinding` (default `true`). When it's `false`, a plain right-click starts forging and right-clicking somewhere other than the anvil cancels it. The same option controls sneaking for grindstone polishing.
 
 ### Heated items
-- **🟦 1.20.1:** The tooltip shows a *"Cools in Xs"* countdown.
-- **🟩 1.21.1:** No countdown. Heated items also cool while **stored in containers**, except block entities in `coolingBlockEntityBlacklist` (Furnace and Blast Furnace by default). Players in Creative mode don't burn.
+- **Both versions:** The tooltip shows a *"Cools in Xs"* countdown.
+- **🟩 1.21.1:** Heated items also cool while **stored in containers**, except block entities in `coolingBlockEntityBlacklist` (Furnace and Blast Furnace by default). Players in Creative mode don't burn.
 
 ### Diamond gear
 - **🟦 1.20.1:** The vanilla `minecraft:diamond_*` recipes are **replaced** with smithing-table upgrades from steel. Upgrading is the only way to make diamond tools and armor.
@@ -37,8 +37,7 @@ Overgeared is built for **Minecraft 1.20.1** and **Minecraft 1.21.1**, each on t
 - **🟦 1.20.1** leaves the vanilla arrow recipe alone. The fletching station only adds new arrows.
 
 ### Casting
-- **🟦 1.20.1:** You can add materials to a cast by putting the cast and materials together in a **crafting grid** (`overgeared:crafting_initial_cast`), or by right-clicking.
-- **🟩 1.21.1:** Add materials by right-clicking only. No grid recipe ships by default.
+- **Both versions:** Add materials to a cast by right-clicking, or by putting the cast and materials together in a **crafting grid** (`overgeared:crafting_cast`).
 - **🟩 1.21.1:** Casts are named after their type (*"Clay Sword Cast"*), and unfired casts show *"Fire in a furnace before use"*.
 
 ### Mob drop quality
@@ -83,7 +82,6 @@ See [[Configuration]] for every key.
 | Forging `group` field | Supported | Not used |
 | Fletching ingredients | Nested inside `"material": {tip, shaft, feather}` | Top-level `tip`, `shaft`, `feather`, plus an optional `potion` |
 | Fletching potion results | `"tag"` field on the result | `tipped_tag` / `lingering_tag` fields |
-| `crafting_initial_cast` recipe file | Included | Serializer only, no recipe file |
 | Extra cooking types | `nbt_add_smelting`, `nbt_add_blasting`, `nbt_add_campfire_cooking` | `campfire_heating` |
 | `vs_mass` folder | Included (Valkyrien Skies) | – |
 

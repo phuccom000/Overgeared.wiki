@@ -43,7 +43,7 @@ Each tool type holds a fixed amount of metal, measured in **nugget units** (1 nu
 
 To add metal, **pick up the material and right-click the cast** in your inventory.
 
-- 🟦 **1.20.1:** You can also put the cast and materials together in a crafting grid.
+- You can also put the cast and materials together in a crafting grid.
 - To empty a cast, right-click with it in your hand. The materials come back.
 
 Default materials are **iron**, **gold**, **copper**, **steel** and **silver**, from their nuggets, ingots and blocks (or `forge:`/`c:` tags for steel, copper nuggets and silver). The cast tooltip shows the materials and amounts inside.
