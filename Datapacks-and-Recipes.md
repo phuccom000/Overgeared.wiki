@@ -243,4 +243,4 @@ See [Items and Blocks](Items-and-Blocks#tags). Common examples:
 
 ## KubeJS
 
-Overgeared's recipe types are normal datapack recipes, so you can add them with KubeJS `event.custom({...})` using the JSON above.
+Every Overgeared recipe type has a KubeJS builder, such as `event.recipes.overgeared.forging(...)`. See [KubeJS on the Mod Compatibility page](Mod-Compatibility#kubejs). `event.custom({...})` with the JSON above also still works.

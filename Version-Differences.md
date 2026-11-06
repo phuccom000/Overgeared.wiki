@@ -103,6 +103,7 @@ See [[Datapacks and Recipes]] for examples.
 | Sable | – | NeoForge and Fabric |
 | Polymorph | – | NeoForge |
 | Advanced Loot Info | – | NeoForge |
+| KubeJS | Forge and Fabric | NeoForge |
 
 See [[Mod Compatibility]].
 
