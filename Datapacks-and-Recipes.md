@@ -45,7 +45,7 @@ A shaped recipe for the smithing anvil.
 | `result` | required | Output item |
 | `result_failed` | 🟦 same as `result` / 🟩 empty | Item given when the [failure roll](Forging-and-the-Minigame#things-that-limit-the-result) fails |
 | `hammering` | `1` | Hits required |
-| `tier` | `"iron"` | `stone`, `iron`, `tier_a` or `tier_b` |
+| `tier` | `"iron"` | An [anvil tier](Smithing-Anvils#anvil-tiers) id or alias: by default `stone`, `iron`, `tier_a` (`above_a`) or `tier_b` (`above_b`) |
 | `blueprint` | none | A tool type or a list of types. Turns on the blueprint quality cap. |
 | `requires_blueprint` | `false` | Recipe only matches with a matching blueprint |
 | `has_quality` | `true` | Result gets a quality |
@@ -239,7 +239,7 @@ See [Items and Blocks](Items-and-Blocks#tags). Common examples:
 - Add a modded anvil to `overgeared:iron_anvil_bases` so it turns into a Smithing Anvil.
 - Add a modded grindstone to `overgeared:grindstones`.
 - Add heated ingots from another mod to `overgeared:heated_metals`, plus a cooling recipe.
-- Add blocks to `overgeared:tier_a_anvil_bases` / `tier_b_anvil_bases` and enable the matching config option to use Tier A/B anvils.
+- Add blocks to `overgeared:tier_a_anvil_bases` / `tier_b_anvil_bases` and set `"enabled": true` for that tier in the [anvil tier file](Smithing-Anvils#the-tier-file) to use Tier A/B anvils.
 
 ## KubeJS
 

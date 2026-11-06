@@ -6,10 +6,11 @@ All IDs use the `overgeared:` namespace.
 
 | Block | ID | How to get it |
 |---|---|---|
-| Stone Smithing Anvil | `stone_anvil` | Sneak and right-click Stone with a hammer |
-| Smithing Anvil | `smithing_anvil` | Sneak and right-click a vanilla Anvil with a hammer |
-| Tier A Smithing Anvil | `tier_a_smithing_anvil` | Config and tag gated. See [[Smithing Anvils]]. |
-| Tier B Smithing Anvil | `tier_b_smithing_anvil` | Config and tag gated |
+| Stone Smithing Anvil | `stone_smithing_anvil` (was `stone_anvil`) | Sneak and right-click Stone with a hammer |
+| Smithing Anvil | `iron_smithing_anvil` (was `smithing_anvil`) | Sneak and right-click a vanilla Anvil with a hammer |
+| Tier A Smithing Anvil | `tier_a_smithing_anvil` | Disabled and tag gated by default. See [[Smithing Anvils]]. |
+| Tier B Smithing Anvil | `tier_b_smithing_anvil` | Disabled and tag gated by default |
+| *Custom tiers* | `<tier>_smithing_anvil` | One block per tier in the [anvil tier file](Smithing-Anvils#the-tier-file) |
 | Drafting Table | `drafting_table` | Crafting Table and Empty Blueprint |
 | Alloy Furnace | `alloy_furnace` | Bricks around a Blast Furnace |
 | Nether Alloy Furnace | `nether_alloy_furnace` | Nether Bricks around a Blast Furnace |
@@ -88,13 +89,14 @@ Copper helmets and leggings have custom 3D models.
 | `overgeared:hot_items` | Items that are always hot (Lava Bucket) |
 | `overgeared:heatable_metals` | Items with the *"Can be heated up"* tooltip |
 | `overgeared:tongs` | Items that protect you from heat |
-| `overgeared:smithing_hammers` (+ tier tags) | Items that count as hammers |
+| `overgeared:smithing_hammers` (+ `<tier>_smithing_hammers`) | Items that count as hammers |
 | `overgeared:knappables` | Items you can knap |
 | `overgeared:grindable` | Items with the *"Can be grinded"* tooltip |
 | `overgeared:copper_plates`, `overgeared:iron_plates` | Plates used in armor recipes |
 | `overgeared:tool_parts` | All tool parts |
 | `overgeared:tool_casts` (🟩 1.21.1) | All casts |
-| Block: `overgeared:stone_anvil_bases`, `iron_anvil_bases`, `tier_a_anvil_bases`, `tier_b_anvil_bases` | Blocks that turn into anvils |
+| Block: `overgeared:stone_anvil_bases`, `iron_anvil_bases`, `tier_a_anvil_bases`, `tier_b_anvil_bases` (+ `<tier>_anvil_bases`) | Blocks that turn into anvils |
+| Block: `overgeared:smithing_anvil` | All smithing anvils |
 | Block: `overgeared:grindstones` | Blocks that act as grindstones |
 | Block: `overgeared:needs_copper_tool`, `needs_steel_tool` | Mining level tags |
 

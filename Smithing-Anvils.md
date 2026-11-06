@@ -1,33 +1,93 @@
 # Smithing Anvils
 
-All forging happens on a smithing anvil. An anvil has a **3×3 forging grid**, a **blueprint slot** and an **output slot**. To open it, right-click it **without** a hammer.
+All forging happens on a smithing anvil. An anvil has a **3×3 forging grid**, a **blueprint slot** (on tiers that have one) and an **output slot**. To open it, right-click it **without** a hammer.
 
-## Anvil types
+## Anvil tiers
 
-| Anvil | How to get it | Tier | Notes |
+Every smithing anvil belongs to a **tier**. The tiers are listed in [`config/overgeared-anvil-tiers.json`](#the-tier-file), lowest first, and each one gets its own block, `overgeared:<tier>_smithing_anvil`. You make an anvil by sneaking and right-clicking one of the tier's **base blocks** (tag `overgeared:<tier>_anvil_bases`) with a smithing hammer.
+
+The default tiers:
+
+| Anvil | Block ID | How to get it | Notes |
 |---|---|---|---|
-| **Stone Smithing Anvil** | Sneak and right-click a **Stone** block (tag `overgeared:stone_anvil_bases`) with a smithing hammer | Stone | Breaks after **64** crafts (`max_uses`). If it falls it turns into cobblestone (`enableAnvilToStone`). |
-| **Smithing Anvil** | Sneak and right-click a vanilla **Anvil** (tag `overgeared:iron_anvil_bases`) with a smithing hammer | Iron | The main anvil. Doesn't wear out. |
-| **Tier A Smithing Anvil** | Sneak and right-click a block in `overgeared:tier_a_anvil_bases` | Tier A | Off by default (`enableTierA`). The base-block tag is **empty** by default, so modpacks have to fill it. |
-| **Tier B Smithing Anvil** | Sneak and right-click a block in `overgeared:tier_b_anvil_bases` | Tier B | Off by default (`enableTierB`). The tag is empty by default. |
+| **Stone Smithing Anvil** | `stone_smithing_anvil` | Sneak and right-click **Stone** (`overgeared:stone_anvil_bases`) | No blueprint slot. Breaks after **64** crafts (`max_uses`). If it falls it turns into cobblestone (`enableAnvilToStone`). |
+| **Smithing Anvil** (iron tier) | `iron_smithing_anvil` | Sneak and right-click a vanilla **Anvil** (`overgeared:iron_anvil_bases`) | The main anvil. Doesn't wear out. |
+| **Tier A Smithing Anvil** | `tier_a_smithing_anvil` | A block in `overgeared:tier_a_anvil_bases` | **Disabled** by default, and the base tag is empty, so modpacks have to fill it |
+| **Tier B Smithing Anvil** | `tier_b_smithing_anvil` | A block in `overgeared:tier_b_anvil_bases` | **Disabled** by default, and the base tag is empty |
 
-Config options `enableStoneToAnvil` and `enableAnvilToSmithing` turn the stone and anvil conversions on or off.
+The stone and iron conversions can also be turned off with the config options `enableStoneToAnvil` and `enableAnvilToSmithing`. If a block is in more than one base tag, the lowest tier wins.
+
+> **Renamed blocks:** the iron anvil used to be `overgeared:smithing_anvil` and the stone anvil `overgeared:stone_anvil`. Existing worlds are converted automatically, including placed anvils, their contents and items in inventories. Update any commands, recipes or scripts that use the old IDs.
 
 ## Recipe tiers
 
-Each [forging recipe](Forging-and-the-Minigame) has a `tier`: `stone`, `iron`, `tier_a` or `tier_b`. **If a recipe doesn't set one, it defaults to `iron`.** An anvil can make recipes of its own tier and every tier below it:
+Each [forging recipe](Forging-and-the-Minigame) has a `tier`: the id or an alias of a tier, in any letter case. **If a recipe doesn't set one, it defaults to `iron`.** An anvil can make recipes of its own tier and every tier below it. With the default tiers:
 
 ```
-Stone  <  Iron  <  Tier A  <  Tier B
+stone  <  iron  <  tier_a  <  tier_b
 ```
+
+`tier_a` and `tier_b` also answer to their aliases `above_a` and `above_b`, the names older recipes used. A recipe whose tier doesn't exist can't be made on any anvil.
 
 With the default recipes:
 - **Stone tier:** copper and iron tool heads, golden tool heads, copper and iron armor, plates, iron tongs, buckets, cauldrons, shears and iron arrow heads.
 - **Iron tier:** all steel parts and armor, steel arrow heads, steel ingots from crude steel, and netherite ingots.
 
+## The tier file
+
+`config/overgeared-anvil-tiers.json` is a list of tiers, **lowest first**. It's created with the defaults the first time the game starts:
+
+```json
+[
+  { "id": "stone", "enabled": true, "blueprint": false },
+  { "id": "iron", "enabled": true, "blueprint": true },
+  { "id": "tier_a", "aliases": ["above_a"], "enabled": false, "blueprint": true },
+  { "id": "tier_b", "aliases": ["above_b"], "enabled": false, "blueprint": true }
+]
+```
+
+| Field | Default | Description |
+|---|---|---|
+| `id` | required | Lowercase letters, digits and `_`. The block is `overgeared:<id>_smithing_anvil`. |
+| `aliases` | none | Other names recipes can use in their `tier` |
+| `enabled` | `true` | Disabled tiers are still registered, so worlds keep their anvils, but they're hidden from the creative tab and recipe viewers and can't be built from base blocks |
+| `blueprint` | `true` (`false` for stone) | Whether the anvil has a blueprint slot. Without one, the anvil can't use blueprints. |
+| `hammer_tag` | `overgeared:<id>_smithing_hammers` | Hammers this anvil accepts when [tiered hammers](#tiered-hammers-optional) are on |
+| `base_tag` | `overgeared:<id>_anvil_bases` | Blocks that turn into this anvil |
+
+Rules:
+- **`stone` and `iron` are required.** If one is missing it's added back as the lowest tier. You can still disable them.
+- Tiers with an invalid or duplicate id are skipped, and the error is logged. If the whole file can't be read, the defaults are used.
+- The file is read **once at startup**, because each tier is a registered block. Restart the game after changing it.
+- **The server and every client must have the same tier list**, or players can't join.
+- On first start the `enabled` value of Tier A and Tier B is taken from the old `enableTierA` / `enableTierB` options, if your main config still has them.
+- With KubeJS, startup scripts can also add, change or remove tiers. See [KubeJS](Mod-Compatibility#anvil-tiers).
+
+### Adding a tier
+
+Add an entry to the file. It goes above the tiers listed before it:
+
+```json
+{ "id": "mythril", "aliases": ["above_c"] }
+```
+
+The block is registered automatically, but Overgeared only ships assets for the default tiers. Supply the rest in a resource pack and a datapack:
+
+| What | Where (🟦 1.20.1) | Where (🟩 1.21.1) |
+|---|---|---|
+| Blockstate | `assets/overgeared/blockstates/mythril_smithing_anvil.json` | same |
+| Block and item model | `assets/overgeared/models/block/…` and `models/item/mythril_smithing_anvil.json` | same |
+| Name | Lang key `block.overgeared.mythril_smithing_anvil`, and optionally `gui.overgeared.tier.mythril` for the tier name in recipe viewers | same |
+| Loot table | `data/overgeared/loot_tables/blocks/mythril_smithing_anvil.json` | `data/overgeared/loot_table/blocks/mythril_smithing_anvil.json` |
+| Base blocks | Tag `data/overgeared/tags/blocks/mythril_anvil_bases.json` | `data/overgeared/tags/block/mythril_anvil_bases.json` |
+| Mining and anvil tags | Add the block to `minecraft:mineable/pickaxe` and `overgeared:smithing_anvil` | same |
+| Hammers (if tiered hammers are on) | Item tag `overgeared:mythril_smithing_hammers` | same |
+
+The built-in anvil files in the mod jar make a good template. Then write forging recipes with `"tier": "mythril"`.
+
 ## Tiered hammers (optional)
 
-When `enableTieredHammerForging` is on (it's **off** by default), each anvil only accepts hammers from its tier tag:
+When `enableTieredHammerForging` is on (it's **off** by default), each anvil only accepts hammers from its tier's `hammer_tag`:
 
 | Anvil | Accepted hammer tag | Default contents |
 |---|---|---|

@@ -11,6 +11,8 @@
 
 On 1.21.1 both loaders use the same TOML format, and the files are watched and reloaded when you save them. On 🟦 Fabric 1.20.1 the keys are the same, but the file is JSON.
 
+The smithing anvil tiers have their own file, `config/overgeared-anvil-tiers.json`, on every version and loader. See [Anvil Tiers](#anvil-tiers) below.
+
 Values marked **🟦** or **🟩** exist only in that version. Everything else is in both.
 
 ---
@@ -28,9 +30,32 @@ Values marked **🟦** or **🟩** exist only in that version. Everything else i
 | `enableStoneToAnvil` | `true` | Sneak and right-click stone with a hammer to make a Stone Smithing Anvil |
 | `enableAnvilToSmithing` | `true` | Sneak and right-click a vanilla anvil to make a Smithing Anvil |
 | `enableBlueprintForging` | `true` | Require blueprints for higher quality |
-| `enableTieredHammerForging` | `false` | Anvils only accept hammers of their tier |
-| `enableTierA` | `false` | Enable the Tier A Smithing Anvil |
-| `enableTierB` | `false` | Enable the Tier B Smithing Anvil |
+| `enableTieredHammerForging` | `false` | Anvils only accept hammers of their tier (`hammer_tag` in the tier file) |
+
+`enableTierA` and `enableTierB` are gone. Tier A and Tier B are now turned on with `enabled` in the [anvil tier file](#anvil-tiers), which takes its first values from these old options.
+
+## Anvil Tiers
+`config/overgeared-anvil-tiers.json` lists the smithing anvil tiers, lowest first. Each tier gets its own anvil block, so this file is read **once at startup** (restart after changing it) and **must be the same on the server and every client**. It's created with these defaults:
+
+```json
+[
+  { "id": "stone", "enabled": true, "blueprint": false },
+  { "id": "iron", "enabled": true, "blueprint": true },
+  { "id": "tier_a", "aliases": ["above_a"], "enabled": false, "blueprint": true },
+  { "id": "tier_b", "aliases": ["above_b"], "enabled": false, "blueprint": true }
+]
+```
+
+| Field | Default | Description |
+|---|---|---|
+| `id` | required | Tier name (`a-z`, `0-9`, `_`). The anvil block is `overgeared:<id>_smithing_anvil`. |
+| `aliases` | none | Other names forging recipes can use in `tier` |
+| `enabled` | `true` | Show the anvil in the creative tab and recipe viewers, and allow building it from base blocks |
+| `blueprint` | `true` (`false` for stone) | The anvil has a blueprint slot |
+| `hammer_tag` | `overgeared:<id>_smithing_hammers` | Accepted hammers when `enableTieredHammerForging` is on |
+| `base_tag` | `overgeared:<id>_anvil_bases` | Blocks that turn into this anvil |
+
+`stone` and `iron` are always present (only disable them). Invalid entries are skipped and logged. New tiers need assets and data from a resource pack and datapack. See [Smithing Anvils](Smithing-Anvils#adding-a-tier).
 
 ## Stone Smithing Anvil
 | Key | Default | Description |
