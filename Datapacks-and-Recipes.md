@@ -3,14 +3,15 @@
 Almost everything in Overgeared can be changed with datapacks.
 
 > **Folder and format differences**
-> | | 🟦 1.20.1 | 🟩 1.21.1 |
-> |---|---|---|
-> | Recipe folder | `data/<ns>/recipes/` | `data/<ns>/recipe/` |
-> | Result item key | `"result": {"item": "…", "count": 1}` | `"result": {"id": "…", "count": 1}` |
-> | Common tags | `forge:ingots/steel` | `c:ingots/steel` |
-> | Item data | NBT (`ForgingQuality`, `Polished`, `Heated` …) | Data components |
+> | | 🟦 1.20.1 | 🟩 1.21.1 | 🟪 26.3 |
+> |---|---|---|---|
+> | Recipe folder | `data/<ns>/recipes/` | `data/<ns>/recipe/` | `data/<ns>/recipe/` |
+> | Result item key | `"result": {"item": "…", "count": 1}` | `"result": {"id": "…", "count": 1}` | `"result": {"id": "…", "count": 1}` |
+> | Ingredients | `{"item": "…"}` / `{"tag": "…"}` | `{"item": "…"}` / `{"tag": "…"}` | `"minecraft:stick"` / `"#c:ingots/steel"` |
+> | Common tags | Forge: `forge:ingots/steel`. Fabric: `c:steel_ingots` | `c:ingots/steel` | `c:ingots/steel` |
+> | Item data | NBT (`ForgingQuality`, `Polished`, `Heated` …) | Data components | Data components |
 >
-> The examples below use **1.20.1** syntax. For 1.21.1, rename the folder and use `id` instead of `item` in results.
+> The examples below use **1.20.1** syntax. For 1.21.1, rename the folder and use `id` instead of `item` in results. For 26.3, also write each ingredient as a plain string: `"overgeared:heated_steel_ingot"` for an item or `"#c:ingots/steel"` for a tag.
 
 ---
 
@@ -43,7 +44,7 @@ A shaped recipe for the smithing anvil.
 |---|---|---|
 | `pattern`, `key` | required | Up to 3×3, as in vanilla shaped recipes. Key entries can also set `"requires_heated": true` and `"transfer_nbt": true` (copies the ingredient's data to the result). |
 | `result` | required | Output item |
-| `result_failed` | 🟦 same as `result` / 🟩 empty | Item given when the [failure roll](Forging-and-the-Minigame#things-that-limit-the-result) fails |
+| `result_failed` | 🟦 same as `result` / 🟩🟪 empty | Item given when the [failure roll](Forging-and-the-Minigame#things-that-limit-the-result) fails |
 | `hammering` | `1` | Hits required |
 | `tier` | `"iron"` | An [anvil tier](Smithing-Anvils#anvil-tiers) id or alias: by default `stone`, `iron`, `tier_a` (`above_a`) or `tier_b` (`above_b`) |
 | `blueprint` | none | A tool type or a list of types. Turns on the blueprint quality cap. |
@@ -51,7 +52,7 @@ A shaped recipe for the smithing anvil.
 | `has_quality` | `true` | Result gets a quality |
 | `needs_minigame` | `false` | Always run the minigame, even without quality |
 | `has_polishing` | `true` | Result comes out Unpolished (not armor or shields) |
-| `need_quenching` | 🟦 `true` except armor / 🟩 `true` | Result comes out Heated |
+| `need_quenching` | 🟦 `true` except armor / 🟩🟪 `true` | Result comes out Heated |
 | `minimum_quality` | `"poor"` | Lowest quality the result can have. The older key `minimumQuality` is still accepted. |
 | `quality_difficulty` | `"none"` | Force a minigame difficulty profile (`poor` … `master`) |
 | `category` | `"misc"` | Recipe book tab: `tool_heads`, `armors`, `misc` and others |
@@ -138,7 +139,7 @@ Fletching Station recipe.
 }
 ```
 
-🟩 **1.21.1**: the ingredients are top-level fields, with an optional `potion` ingredient and `tipped_tag` / `lingering_tag` (defaults `"Potion"` and `"LingeringPotion"`):
+🟩🟪 **1.21.1 and 26.3**: the ingredients are top-level fields, with an optional `potion` ingredient and `tipped_tag` / `lingering_tag` (defaults `"Potion"` and `"LingeringPotion"`):
 ```json
 {
   "type": "overgeared:fletching",
@@ -160,7 +161,9 @@ Fletching Station recipe.
 | `overgeared:crafting_cast` | Adding materials to a cast in the crafting grid |
 | `overgeared:nbt_smelting` / `nbt_blasting` | Cooking that keeps the item's data (used to fire unfired casts) |
 | `overgeared:nbt_add_smelting` / `nbt_add_blasting` / `nbt_add_campfire_cooking` 🟦 | Cooking that adds data to the result |
-| `overgeared:campfire_heating` 🟩 | Heating items on a campfire |
+| `overgeared:campfire_heating` 🟩🟪 | Heating items on a campfire |
+| `overgeared:dragon_breath_brewing` 🟪 | Brewing-stand recipe that turns a potion into Dragon's Breath |
+| `overgeared:disabled` 🟪 | Turns off the recipe with the same ID (used to disable vanilla recipes) |
 
 ---
 
@@ -218,7 +221,7 @@ Each entry can use `"tag"` instead of `"item"`.
 `casting_tooltypes/`: `{ "tools": [ ["spear", 18] ] }` (type and capacity in nuggets)
 
 ### Casting materials
-`material_settings/`: `{ "materials": [ ["#c:ingots/tin", "tin", 9], ["mymod:tin_nugget", "tin", 1] ] }`
+`material_settings/`: `{ "materials": [ ["#forge:ingots/tin", "tin", 9], ["mymod:tin_nugget", "tin", 1] ] }` (on 🟦 Fabric use `#c:tin_ingots`; on 🟩 1.21.1 and 🟪 26.3 use `#c:ingots/tin`)
 
 ### Blacklists
 Each is `{ "item": "<id or #tag>" }` or `{ "item": ["…", "…"] }`:
@@ -244,3 +247,10 @@ See [Items and Blocks](Items-and-Blocks#tags). Common examples:
 ## KubeJS
 
 Every Overgeared recipe type has a KubeJS builder, such as `event.recipes.overgeared.forging(...)`. See [KubeJS on the Mod Compatibility page](Mod-Compatibility#kubejs). `event.custom({...})` with the JSON above also still works.
+
+### Villager trades 🟪
+On 🟪 **26.3**, Overgeared's villager trades are datapack files in `data/overgeared/villager_trade/<profession>/<level>/`. The vanilla tags `data/minecraft/tags/villager_trade/<profession>/level_<n>.json` add them to villagers. They use the vanilla villager trade format:
+
+```json
+{ "wants": { "id": "minecraft:emerald", "count": 2 }, "gives": { "id": "overgeared:steel_ingot" }, "max_uses": 12, "xp": 5, "reputation_discount": 0.05 }
+```

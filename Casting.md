@@ -8,11 +8,11 @@ Server option: `castingToggle` (default `true`). If you turn it off, players hav
 
 | Item | Made from | Durability | Notes |
 |---|---|---|---|
-| **Unfired Tool Cast** | Clay pattern (below) | – | Must be fired in a furnace first. 🟩 1.21.1 tooltip: *"Fire in a furnace before use"*. |
+| **Unfired Tool Cast** | Clay pattern (below) | – | Must be fired in a furnace first. 🟩🟪 1.21.1 and 26.3 tooltip: *"Fire in a furnace before use"*. |
 | **Clay Tool Cast** | Smelt or blast an Unfired Tool Cast | `firedCastDurability` (5 uses) | Wears out |
 | **Nether Tool Cast** | Nether-brick pattern (below) | Unbreakable | Ready right away. Doesn't wear out. |
 
-🟩 **1.21.1:** Casts are named after their type, for example *"Clay Sword Cast"* or *"Nether Pickaxe Cast"*.
+🟩🟪 **1.21.1 and 26.3:** Casts are named after their type, for example *"Clay Sword Cast"* or *"Nether Pickaxe Cast"*.
 
 ## 1. Make the cast
 
@@ -25,7 +25,7 @@ C P C       C = Clay Ball / Nether Brick
 ```
 
 - The **tool part is returned**. Only the clay or bricks are used up.
-- The part has to map to a tool type (`sword`, `pickaxe`, `axe`, `shovel`, `hoe` or `hammer`) through `overgeared:item_to_tooltype` recipes. Every stone, copper, iron, golden and steel head works, and so does the **Stone Smithing Hammer Head**.
+- The part has to map to a tool type (`sword`, `pickaxe`, `axe`, `shovel`, `hoe` or `hammer`, plus `spear` on 🟪 26.3) through `overgeared:item_to_tooltype` recipes. Every stone, copper, iron, golden and steel head works, and so does the **Stone Smithing Hammer Head**.
 - The cast stores the part's quality **minus one level**. A Perfect head gives an Expert cast.
 
 ## 2. Fill the cast
@@ -68,7 +68,7 @@ R D R
 ## Changing materials and capacities
 
 - 🟦 **1.20.1:** Config options `castingToolTypes`, `materialTypes` and `materialSetting`.
-- 🟩 **1.21.1:** Config options `castingToolTypes` and `materialSetting` (the `materialTypes` list was removed; materials are inferred).
+- 🟩🟪 **1.21.1 and 26.3:** Config options `castingToolTypes` and `materialSetting` (the `materialTypes` list was removed; materials are inferred).
 - **Both versions:** Datapack folders `casting_tooltypes` and `material_settings`. See [[Datapacks and Recipes]].
 
 ## Commands

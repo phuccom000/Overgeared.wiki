@@ -8,7 +8,7 @@ Blueprints control the **highest quality** a forged tool part can reach, and the
 2. **Drafting Table**: a Crafting Table and an Empty Blueprint (shapeless).
 3. Put an Empty Blueprint in the Drafting Table, pick a **tool type** with the arrows, and press **Select**. You get a **Smithing Blueprint** of that type at **Poor** quality.
 
-The default tool types are `sword`, `axe`, `pickaxe`, `shovel` and `hoe`. Servers can add or hide types; see [custom tool types](#custom-tool-types).
+The default tool types are `sword`, `axe`, `pickaxe`, `shovel` and `hoe`. 🟪 **26.3** adds `spear`. Servers can add or hide types; see [custom tool types](#custom-tool-types).
 
 ## Using one
 
@@ -33,7 +33,7 @@ Each successful forge with a blueprint adds 1 use. When the uses reach the thres
 | Poor | Well | `poorMaxUse` = 5 |
 | Well | Expert | `wellMaxUse` = 10 |
 | Expert | Perfect | `expertMaxUse` = 20 |
-| Perfect | Master | `perfectMaxUse` = 🟦 40 / 🟩 50 (only when `perfectBlueprintUpgradeToMaster` is on) |
+| Perfect | Master | `perfectMaxUse` = 40 (only when `perfectBlueprintUpgradeToMaster` is on) |
 
 - With `expertAboveIncreaseBlueprintToggle` on (the default), a forge only counts if you score **Expert or better**.
 - **Perfect is the highest level by default.** Set `perfectBlueprintUpgradeToMaster` to `true` to let Perfect blueprints reach Master.

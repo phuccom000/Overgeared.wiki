@@ -33,4 +33,4 @@ Damaged items can be repaired on the grindstone:
 
 Datapacks can add to the blacklist with `data/<namespace>/grinding_blacklist/*.json`. See [[Datapacks and Recipes]].
 
-> 🟩 **1.21.1:** If `requireCrouchForForgingGrinding` is `false`, you don't need to sneak to polish.
+> 🟩🟪 **1.21.1 and 26.3:** If `requireCrouchForForgingGrinding` is `false`, you don't need to sneak to polish.

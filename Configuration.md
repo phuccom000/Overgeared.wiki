@@ -8,12 +8,14 @@
 | 🟦 1.20.1 **Fabric** | `config/overgeared-server.json` | `config/overgeared-client.json` | ❌ Edit the file |
 | 🟩 1.21.1 **NeoForge** | `config/overgeared-common.toml` | `config/overgeared-client.toml` | ❌ Edit the file |
 | 🟩 1.21.1 **Fabric** | `config/overgeared-common.toml` | `config/overgeared-client.toml` | ❌ Edit the file |
+| 🟪 26.3 **NeoForge** | `config/overgeared-common.toml` | `config/overgeared-client.toml` | ❌ Edit the file |
+| 🟪 26.3 **Fabric** | `config/overgeared-common.toml` | `config/overgeared-client.toml` | ❌ Edit the file |
 
-On 1.21.1 both loaders use the same TOML format, and the files are watched and reloaded when you save them. On 🟦 Fabric 1.20.1 the keys are the same, but the file is JSON.
+On 1.21.1 and 26.3 both loaders use the same TOML format, and the files are watched and reloaded when you save them. On 🟦 Fabric 1.20.1 the keys are the same, but the file is JSON.
 
 The smithing anvil tiers have their own file, `config/overgeared-anvil-tiers.json`, on every version and loader. See [Anvil Tiers](#anvil-tiers) below.
 
-Values marked **🟦** or **🟩** exist only in that version. Everything else is in both.
+Values marked **🟦**, **🟩** or **🟪** exist only in those versions (🟩🟪 means 1.21.1 and 26.3). Everything else is in all of them.
 
 ---
 
@@ -22,7 +24,8 @@ Values marked **🟦** or **🟩** exist only in that version. Everything else i
 |---|---|---|
 | `enableModTooltips` | `true` | Show the mod's custom tooltips |
 | `enableCreativeTabItems` 🟦 | `true` | Also add the mod's items to vanilla creative tabs |
-| `requireCrouchForForgingGrinding` 🟩 | `true` | Require sneaking to start or cancel forging and grindstone polishing |
+| `requireCrouchForForgingGrinding` 🟩🟪 | `true` | Require sneaking to start or cancel forging and grindstone polishing |
+| `giveGuideBookOnFirstJoin` 🟪 | `true` | Give each player the Overgeared guide book the first time they join a world (`/overgeared guide` gives another copy) |
 
 ## Anvil Conversion
 | Key | Default | Description |
@@ -67,7 +70,7 @@ Values marked **🟦** or **🟩** exist only in that version. Everything else i
 | Key | Default | Description |
 |---|---|---|
 | `heatedItemCooldownTicks` | `1200` | Ticks before a heated item cools by itself |
-| `coolingBlockEntityBlacklist` 🟩 | `["minecraft:furnace", "minecraft:blast_furnace"]` | Block entities whose contents don't cool |
+| `coolingBlockEntityBlacklist` 🟩🟪 | `["minecraft:furnace", "minecraft:blast_furnace"]` | Block entities whose contents don't cool |
 
 ## Arrow Fletching Settings
 | Key | Default | Description |
@@ -85,7 +88,7 @@ Values marked **🟦** or **🟩** exist only in that version. Everything else i
 | `ingredientsDefineQuality` | `true` | Result quality can't be better than the best ingredient |
 | `masterQualityChance` | `0.05` | Chance for a Perfect result to become Master |
 | `masterFromIngredientChance` | `0.5` | Chance for a Master ingredient to give a Master result |
-| `maxAnvilDistance` | `100` | Distance before the minigame resets (🟩 `0` turns the check off) |
+| `maxAnvilDistance` | `100` | Distance before the minigame resets (🟩🟪 `0` turns the check off) |
 | `enableAuthorTooltips` | `true` | Add "Made by &lt;player&gt;" |
 | `perfectQualityScore` | `0.9` | Minimum score for Perfect |
 | `expertQualityScore` | `0.6` | Minimum score for Expert |
@@ -124,11 +127,11 @@ Each section has the keys `zoneStartingSize`, `zoneShrinkFactor`, `minPerfectZon
 ## Blueprint & Tool Types
 | Key | Default | Description |
 |---|---|---|
-| `availableToolTypes` | `sword, axe, pickaxe, shovel, hoe` | Blueprint types. Add a `tooltype.overgeared.<id>` translation for each new one. |
+| `availableToolTypes` | `sword, axe, pickaxe, shovel, hoe` (🟪 also `spear`) | Blueprint types. Add a `tooltype.overgeared.<id>` translation for each new one. |
 | `hiddenToolTypes` | `[]` | Types that exist but don't show in the Drafting Table |
 | `expertAboveIncreaseBlueprintToggle` | `true` | Only Expert or better counts toward blueprint progress |
 | `perfectBlueprintUpgradeToMaster` | `false` | Allow Perfect blueprints to reach Master |
-| `perfectMaxUse` | 🟦 `40` / 🟩 `50` | Uses from Perfect to Master |
+| `perfectMaxUse` | `40` | Uses from Perfect to Master |
 | `expertMaxUse` | `20` | Uses from Expert to Perfect |
 | `wellMaxUse` | `10` | Uses from Well to Expert |
 | `poorMaxUse` | `5` | Uses from Poor to Well |
@@ -178,9 +181,9 @@ On 🟦 1.20.1 these are explicitly **fallbacks** used only when no `rock_intera
 |---|---|---|
 | `castingToggle` | `true` | Turn casting on or off |
 | `firedCastDurability` | `5` | Uses of a Clay Tool Cast |
-| `castingToolTypes` | `[sword,18] [pickaxe,27] [axe,27] [shovel,9] [hoe,18] [hammer,18]` | `[tool_type, capacity in nuggets]` |
+| `castingToolTypes` | `[sword,18] [pickaxe,27] [axe,27] [shovel,9] [hoe,18] [hammer,18]` (🟪 also `[spear,10]`) | `[tool_type, capacity in nuggets]` |
 | `materialTypes` 🟦 | `iron, gold, copper, steel` | Valid casting materials |
-| `materialSetting` | iron, gold, copper, steel and silver nuggets, ingots and blocks | `[item_or_#tag, material, value]`. 🟦 uses `#forge:` tags, 🟩 uses `#c:` tags |
+| `materialSetting` | iron, gold, copper, steel and silver nuggets, ingots and blocks | `[item_or_#tag, material, value]`. 🟦 Forge uses `#forge:ingots/…`, 🟦 Fabric `#c:…_ingots`, 🟩🟪 `#c:ingots/…` |
 
 ---
 

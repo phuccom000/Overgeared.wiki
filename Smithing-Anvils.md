@@ -73,13 +73,13 @@ Add an entry to the file. It goes above the tiers listed before it:
 
 The block is registered automatically, but Overgeared only ships assets for the default tiers. Supply the rest in a resource pack and a datapack:
 
-| What | Where (🟦 1.20.1) | Where (🟩 1.21.1) |
-|---|---|---|
-| Blockstate | `assets/overgeared/blockstates/mythril_smithing_anvil.json` | same |
-| Block and item model | `assets/overgeared/models/block/…` and `models/item/mythril_smithing_anvil.json` | same |
-| Name | Lang key `block.overgeared.mythril_smithing_anvil`, and optionally `gui.overgeared.tier.mythril` for the tier name in recipe viewers | same |
-| Loot table | `data/overgeared/loot_tables/blocks/mythril_smithing_anvil.json` | `data/overgeared/loot_table/blocks/mythril_smithing_anvil.json` |
-| Base blocks | Tag `data/overgeared/tags/blocks/mythril_anvil_bases.json` | `data/overgeared/tags/block/mythril_anvil_bases.json` |
+| What | Where (🟦 1.20.1) | Where (🟩 1.21.1) | Where (🟪 26.3) |
+|---|---|---|---|
+| Blockstate | `assets/overgeared/blockstates/mythril_smithing_anvil.json` | same | same |
+| Block and item model | `assets/overgeared/models/block/…` and `models/item/mythril_smithing_anvil.json` | same | same, plus the item definition `assets/overgeared/items/mythril_smithing_anvil.json` |
+| Name | Lang key `block.overgeared.mythril_smithing_anvil`, and optionally `gui.overgeared.tier.mythril` for the tier name in recipe viewers | same | same |
+| Loot table | `data/overgeared/loot_tables/blocks/mythril_smithing_anvil.json` | `data/overgeared/loot_table/blocks/mythril_smithing_anvil.json` | same as 1.21.1 |
+| Base blocks | Tag `data/overgeared/tags/blocks/mythril_anvil_bases.json` | `data/overgeared/tags/block/mythril_anvil_bases.json` | same as 1.21.1 |
 | Mining and anvil tags | Add the block to `minecraft:mineable/pickaxe` and `overgeared:smithing_anvil` | same |
 | Hammers (if tiered hammers are on) | Item tag `overgeared:mythril_smithing_hammers` | same |
 
@@ -102,7 +102,7 @@ When it's off, any item in `overgeared:smithing_hammers` works on any anvil. Usi
 
 - Only one player can forge on an anvil at a time. Other players see *"This anvil is in use by another player!"*.
 - A player can only use one anvil at a time.
-- If you walk more than `maxAnvilDistance` blocks away (100 by default), the minigame resets. 🟩 **1.21.1:** set it to `0` to turn this check off.
+- If you walk more than `maxAnvilDistance` blocks away (100 by default), the minigame resets. 🟩🟪 **1.21.1 and 26.3:** set it to `0` to turn this check off.
 
 ## Recipe book
 
@@ -110,4 +110,4 @@ Smithing anvils have a recipe book with categories such as tool heads, armors an
 
 ## Physics mods
 
-Anvils have mass and friction values for physics mods. On 🟦 1.20.1 this is **Valkyrien Skies** (`data/overgeared/vs_mass`). On 🟩 1.21.1 it's **Sable**. See [[Mod Compatibility]].
+Anvils have mass and friction values for physics mods. On 🟦 1.20.1 this is **Valkyrien Skies** (`data/overgeared/vs_mass`). On 🟩 1.21.1 it's **Sable**. 🟪 26.3 doesn't support a physics mod yet. See [[Mod Compatibility]].

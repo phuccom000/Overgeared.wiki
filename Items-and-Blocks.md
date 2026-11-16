@@ -40,12 +40,12 @@ All IDs use the `overgeared:` namespace.
 | Heated Steel / Iron / Copper / Silver Ingot | `heated_steel_ingot`, `heated_iron_ingot`, `heated_copper_ingot`, `heated_silver_ingot` |
 | Netherite Alloy / Heated Netherite Alloy | `netherite_alloy`, `heated_netherite_alloy` |
 | Iron Plate / Copper Plate | `iron_plate`, `copper_plate` |
-| Copper Nugget | `copper_nugget` |
+| Copper Nugget | `copper_nugget` (🟪 26.3 uses the vanilla `minecraft:copper_nugget`) |
 | Diamond Shard | `diamond_shard` |
 
 ## Tool parts
 
-Each material has `*_pickaxe_head`, `*_axe_head`, `*_shovel_head`, `*_hoe_head` and `*_sword_blade`:
+Each material has `*_pickaxe_head`, `*_axe_head`, `*_shovel_head`, `*_hoe_head` and `*_sword_blade`. On 🟪 26.3, stone, copper, iron, golden and steel also have a `*_spear_head`:
 
 | Material | Prefix | Made by |
 |---|---|---|
@@ -64,19 +64,23 @@ Arrow heads: `iron_arrow_head` and `steel_arrow_head`.
 
 | Set | Items |
 |---|---|
-| **Copper** | Sword, Pickaxe, Axe, Shovel, Hoe, Helmet, Chestplate, Leggings, Boots |
-| **Steel** | Sword, Pickaxe, Axe, Shovel, Hoe, Helmet, Chestplate, Leggings, Boots |
+| **Copper** | Sword, Pickaxe, Axe, Shovel, Hoe, Helmet, Chestplate, Leggings, Boots (🟪 26.3: removed, vanilla copper gear is used instead) |
+| **Steel** | Sword, Pickaxe, Axe, Shovel, Hoe, Helmet, Chestplate, Leggings, Boots, and 🟪 Spear (`steel_spear`) |
 | **Arrows** | Iron Arrow, Steel Arrow, Diamond Arrow, Lingering Arrow |
 
-Copper helmets and leggings have custom 3D models.
+Copper helmets and leggings have custom 3D models (🟦🟩 only).
+
+🟪 **26.3:** Old `overgeared:copper_*` items turn into the vanilla copper items in existing worlds.
 
 ## Vanilla items that work differently
 
 | Vanilla item | How it's made with Overgeared |
 |---|---|
 | Stone, Iron and Golden tools | Head and Stick (shapeless) |
+| 🟪 Copper tools and armor | Same as Overgeared's copper gear on other versions: forged or cast heads, forged armor |
+| 🟪 Spears | Spear head and Stick (shapeless) |
 | Iron and Golden armor | Forged from plates or ingots |
-| Diamond tools and armor | Steel item, Diamond Upgrade Template and Diamond in a Smithing Table |
+| Diamond tools and armor (and the 🟪 Diamond Spear) | Steel item, Diamond Upgrade Template and Diamond in a Smithing Table |
 | Netherite Ingot | Forged from Heated Netherite Alloy |
 | Bucket, Cauldron, Shears | Forged |
 | Arrow, Spectral Arrow | Fletching Station |
@@ -94,7 +98,7 @@ Copper helmets and leggings have custom 3D models.
 | `overgeared:grindable` | Items with the *"Can be grinded"* tooltip |
 | `overgeared:copper_plates`, `overgeared:iron_plates` | Plates used in armor recipes |
 | `overgeared:tool_parts` | All tool parts |
-| `overgeared:tool_casts` (🟩 1.21.1) | All casts |
+| `overgeared:tool_casts` (🟩🟪 1.21.1 and 26.3) | All casts |
 | Block: `overgeared:stone_anvil_bases`, `iron_anvil_bases`, `tier_a_anvil_bases`, `tier_b_anvil_bases` (+ `<tier>_anvil_bases`) | Blocks that turn into anvils |
 | Block: `overgeared:smithing_anvil` | All smithing anvils |
 | Block: `overgeared:grindstones` | Blocks that act as grindstones |

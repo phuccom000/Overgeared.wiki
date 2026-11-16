@@ -51,7 +51,7 @@ When `enableLootQuality` is on, tools, weapons and armor found in **loot chests*
 |---|---|---|---|---|
 | 50 | 30 | 10 | 5 | 1 |
 
-`enableMobDropQuality` extends this to **mob drops**. On 🟦 1.20.1 that includes equipment the mob was holding or wearing. On 🟩 1.21.1 it covers entity loot tables.
+`enableMobDropQuality` extends this to **mob drops**. On 🟦 1.20.1 that includes equipment the mob was holding or wearing. On 🟩 1.21.1 and 🟪 26.3 it covers entity loot tables.
 
 Weaponsmiths, toolsmiths and armorers also sell items with quality. See [[Villagers and Loot]].
 

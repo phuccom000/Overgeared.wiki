@@ -10,7 +10,7 @@ Most forging recipes take **heated** metal.
 | Heated Iron Ingot | **Blast** an Iron Ingot, Raw Iron or Iron Ore (including Deepslate). A regular furnace gives plain iron ingots. |
 | Heated Crude Steel | Blast Crude Steel |
 | Heated Steel Ingot | **Forge** Heated Crude Steel (3 hits, iron tier), or blast a Steel Ingot |
-| Heated Silver Ingot | Smelt or blast any `c:ingots/silver` (for mods that add silver) |
+| Heated Silver Ingot | Smelt or blast any silver ingot (for mods that add silver): `forge:ingots/silver` on 🟦 Forge, `c:silver_ingots` on 🟦 Fabric, `c:ingots/silver` on 🟩 1.21.1 and 🟪 26.3 |
 | Heated Netherite Alloy | Nether Alloy Furnace (4 Netherite Scrap and 4 Gold Ingots), or blast a Netherite Alloy |
 
 These items are in the tag `overgeared:heated_metals`. The tag `overgeared:hot_items` (by default just the **Lava Bucket**) is treated as permanently hot.
@@ -24,7 +24,7 @@ If a heated or hot item is in your inventory, you **catch fire**, unless:
 - you hold **Tongs** in your main hand or off hand. The tongs take 1 durability every 2 seconds instead;
 - you have **Fire Resistance**;
 - you're standing in water or rain; or
-- 🟩 1.21.1: you're in Creative mode.
+- 🟩🟪 1.21.1 and 26.3: you're in Creative mode.
 
 Mobs holding heated items also burn.
 
@@ -47,7 +47,7 @@ A heated item turns back into its cooled form (for example Heated Iron Ingot to 
 
 The tooltip shows a *"Cools in Xs"* countdown once the item has started cooling (in an inventory, container or on the ground). The countdown doesn't appear in JEI/EMI or for items held in Creative mode.
 
-🟩 **1.21.1:** Items also cool inside **containers**, except block entities listed in `coolingBlockEntityBlacklist` (by default the Furnace and Blast Furnace, so they don't cool while being heated).
+🟩🟪 **1.21.1 and 26.3:** Items also cool inside **containers**, except block entities listed in `coolingBlockEntityBlacklist` (by default the Furnace and Blast Furnace, so they don't cool while being heated).
 
 The cooled form comes from `overgeared:cooling` recipes. See [[Datapacks and Recipes]].
 

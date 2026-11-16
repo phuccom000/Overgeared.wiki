@@ -51,6 +51,6 @@ Hold **arrows in one hand and a potion in the other**, then right-click. One pot
 
 Dispensers can shoot iron, steel, diamond and lingering arrows.
 
-## 1.21.1 potions
+## 1.21.1 and 26.3 potions
 
-🟩 **1.21.1** adds arrow names for the newer potion effects: *Wind Charging*, *Weaving*, *Oozing* and *Infestation*.
+🟩🟪 **1.21.1 and 26.3** add arrow names for the newer potion effects: *Wind Charging*, *Weaving*, *Oozing* and *Infestation*.

@@ -9,7 +9,7 @@
 5. **Finish.** When the required hits (`hammering`) are done, the result goes to the output slot with a quality based on your score.
 6. **Cancel** by sneaking and right-clicking again.
 
-> 🟩 **1.21.1:** The server option `requireCrouchForForgingGrinding` (default `true`) decides whether you have to sneak to start or cancel forging and grindstone polishing. Set it to `false` to start with a plain right-click and cancel by right-clicking somewhere other than the anvil.
+> 🟩🟪 **1.21.1 and 26.3:** The server option `requireCrouchForForgingGrinding` (default `true`) decides whether you have to sneak to start or cancel forging and grindstone polishing. Set it to `false` to start with a plain right-click and cancel by right-clicking somewhere other than the anvil.
 
 ### Messages you might see
 | Message | Meaning |

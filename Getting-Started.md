@@ -57,8 +57,8 @@ Steel gets you steel tools, steel armor, **Steel Tongs**, steel arrows and the *
 
 Diamond gear is an **upgrade** of steel gear. Use a **Diamond Upgrade Smithing Template**, a **steel** item and a **diamond** in a vanilla Smithing Table. You can duplicate the template with diamonds and a steel ingot.
 
-> 🟦 **1.20.1:** The vanilla crafting-table recipes for diamond tools and armor are replaced, so the upgrade is the only way to make them.
-> 🟩 **1.21.1:** The upgrade is added as separate recipes (`overgeared:steel_*_to_diamond_*`).
+> The vanilla crafting-table recipes for diamond tools and armor are disabled, so the upgrade is the only way to make them.
+> 🟩🟪 **1.21.1 and 26.3:** The upgrade is added as separate recipes (`overgeared:steel_*_to_diamond_*`). 🟪 26.3 also upgrades the Steel Spear to the Diamond Spear.
 
 ## 7. Netherite
 

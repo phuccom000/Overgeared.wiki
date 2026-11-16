@@ -14,11 +14,15 @@ The name comes from the Korean novel *Overgeared*. The mod draws heavily on *Hot
 |---|---|---|---|
 | **1.20.1** | Forge (47.4+), Fabric (Fabric API 0.92+) | 17 | 1.7.0 |
 | **1.21.1** | NeoForge (21.1+), Fabric (Fabric API 0.116+) | 21 | 1.21.1-1.7.0 |
+| **26.3** | NeoForge (26.3.0.101+), Fabric (Fabric API 0.165+) | 25 | 26.3-1.7.0 |
 
-Both versions have the same gameplay. Where they differ, pages say so with these labels:
+All versions have the same core gameplay. Where they differ, pages say so with these labels:
 
 > 🟦 **1.20.1** means it applies only to Minecraft 1.20.1 (Forge/Fabric).
 > 🟩 **1.21.1** means it applies only to Minecraft 1.21.1 (NeoForge/Fabric).
+> 🟪 **26.3** means it applies only to Minecraft 26.3 (NeoForge/Fabric).
+
+26.3 is built from the 1.21.1 code, so most 1.21.1 notes also apply to 26.3. Pages mark those with 🟩🟪.
 
 For the full list of differences, see **[[Version Differences]]**.
 

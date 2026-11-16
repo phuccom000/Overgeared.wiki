@@ -1,6 +1,6 @@
 # Commands
 
-Both commands need **operator permission level 2** and are the same on 1.20.1 and 1.21.1.
+`/setforgingquality` and `/givecast` need **operator permission level 2** and are the same on every version. 🟪 **26.3** also has `/overgeared guide`, which anyone can use.
 
 ## `/setforgingquality <quality>`
 
@@ -22,4 +22,14 @@ Gives you an empty, fired tool cast.
 
 ```
 /givecast pickaxe perfect nether
+```
+
+## `/overgeared guide` 🟪
+
+🟪 **26.3 only.** Gives you a copy of the Overgeared guide book. No permission level is needed.
+
+Every player also gets the book the first time they join a world, unless the server option `giveGuideBookOnFirstJoin` is off.
+
+```
+/overgeared guide
 ```

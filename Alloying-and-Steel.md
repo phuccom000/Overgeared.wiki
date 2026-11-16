@@ -51,7 +51,11 @@ Heated Crude Steel cools back into Crude Steel.
 
 Steel blocks need a steel tool to mine (tag `overgeared:needs_steel_tool`).
 
-🟩 **1.21.1:** Steel items are also in the common `c:` tags (`c:ingots/steel`, `c:nuggets/steel`, `c:plates/steel` and `c:storage_blocks/steel`), so they work with other mods' steel.
+Steel items are also in the common material tags, so they work with other mods' steel:
+
+- 🟦 **1.20.1 Forge:** `forge:ingots/steel`, `forge:nuggets/steel`, `forge:plates/steel` and the block tag `forge:storage_blocks/steel`
+- 🟦 **1.20.1 Fabric:** `c:steel_ingots`, `c:steel_nuggets`, `c:steel_plates` and `c:steel_blocks`
+- 🟩🟪 **1.21.1 and 26.3:** `c:ingots/steel`, `c:nuggets/steel`, `c:plates/steel` and `c:storage_blocks/steel`
 
 ### Recycling
 Smelting or blasting steel, copper, iron or golden gear and parts gives back a nugget of that metal.
