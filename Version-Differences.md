@@ -10,7 +10,7 @@ Overgeared is built for **Minecraft 1.20.1**, **1.21.1** and **26.3**, each on t
 |---|---|---|---|
 | Loaders | **Forge** 47.4+ and **Fabric** (Loader 0.15+, API 0.92.1) | **NeoForge** 21.1+ and **Fabric** (Loader 0.17.2+, API 0.116.17) | **NeoForge** 26.3.0.101+ and **Fabric** (Loader 0.20+, API 0.165.2) |
 | Java | 17 | 21 | 25 |
-| Mod version string | `1.7.0` | `1.21.1-1.7.0` | `26.3-1.7.0` |
+| Mod version string | `1.7.0` | `1.21.1-1.7.0` | `26.3-1.7.2` |
 | Item data storage | NBT tags | Data components | Data components |
 | Recipe folder | `data/*/recipes/` | `data/*/recipe/` | `data/*/recipe/` |
 | Recipe ingredients | `{"item": "…"}` / `{"tag": "…"}` | `{"item": "…"}` / `{"tag": "…"}` | Plain strings: `"minecraft:stick"` / `"#c:ingots/steel"` |
@@ -136,9 +136,11 @@ See [[Datapacks and Recipes]] for examples.
 | Sable | – | NeoForge and Fabric | – |
 | Polymorph | – | NeoForge | – |
 | Advanced Loot Info | – | NeoForge | – |
-| KubeJS | Forge and Fabric | NeoForge | – |
+| KubeJS | Forge and Fabric | NeoForge | – (use ModJS) |
+| ModJS | – | – | NeoForge |
+| Cinematic Interactions | – | – | Fabric |
 
-🟪 **26.3:** EMI, KubeJS, Polymorph, Accessories, Sable, Advanced Loot Info and the forging recipe book are turned off until those mods support 26.3.
+🟪 **26.3:** EMI, KubeJS, Polymorph, Accessories, Sable, Advanced Loot Info and the forging recipe book are turned off until those mods support 26.3. On NeoForge, ModJS covers what KubeJS did.
 
 See [[Mod Compatibility]].
 

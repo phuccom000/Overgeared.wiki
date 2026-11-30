@@ -12,10 +12,12 @@
 | **Advanced Loot Info** | – | – | ✅ | – | – | – | Shows quality in loot previews |
 | **Spelunkery** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | The diamond grindstone counts as a grindstone (optional tag entry) |
 | **KubeJS** | ✅ | ✅ | ✅ | – | – | – | Recipe builders for every Overgeared recipe type, and a startup event that adds or changes smithing anvil tiers. See [KubeJS](#kubejs) below. |
+| **ModJS** | – | – | – | – | ✅ | – | Stands in for KubeJS on 26.3: recipe helpers for every Overgeared recipe type and the anvil tier startup event. See [ModJS](#modjs-) below. |
+| **Cinematic Interactions** | – | – | – | – | – | ✅ | Overgeared's crafting recipes show in its crafting table previews |
 
 ## KubeJS
 
-KubeJS support is built in when KubeJS is installed: 🟦 1.20.1 on Forge and Fabric, 🟩 1.21.1 on NeoForge. (There's no KubeJS for 1.21.1 Fabric, and KubeJS support is off on 🟪 26.3.)
+KubeJS support is built in when KubeJS is installed: 🟦 1.20.1 on Forge and Fabric, 🟩 1.21.1 on NeoForge. (There's no KubeJS for 1.21.1 Fabric or for 🟪 26.3. On 26.3 NeoForge, use [ModJS](#modjs-) instead.)
 
 🟪 **26.3:** EMI, KubeJS, Polymorph, Accessories, Sable, Advanced Loot Info and the forging recipe book are turned off until those mods support 26.3.
 
@@ -88,6 +90,70 @@ OvergearedEvents.anvilTiers(event => {
 | `.hammerTag(tag)`, `.baseTag(tag)` | The hammer and base-block tags (defaults `overgeared:<id>_smithing_hammers` and `overgeared:<id>_anvil_bases`) |
 
 Startup scripts change registered blocks, so the server and every client need the same scripts.
+
+## ModJS 🟪
+
+KubeJS has no 26.3 build, so on 🟪 **26.3 NeoForge** the same features work with [ModJS](https://www.curseforge.com/minecraft/mc-mods/modjs) instead. (ModJS has no Fabric build.) Scripts go in `modjs/` instead of `kubejs/`, and the calls are named a little differently:
+
+| | KubeJS (🟦🟩) | ModJS (🟪) |
+|---|---|---|
+| Recipes | `event.recipes.overgeared.forging(...)` | `OvergearedRecipes.of(event).forging(...)` |
+| Recipe type names | `alloy_smelting`, `crafting_shapeless`, … | camelCase: `alloySmelting`, `craftingShapeless`, … |
+| Anvil tiers | `OvergearedEvents.anvilTiers(event => ...)` | `StartupEvents.overgearedAnvilTiers(event => ...)` |
+
+### Recipes
+
+```js
+// modjs/server_scripts/overgeared.js
+ServerEvents.recipes(event => {
+  const og = OvergearedRecipes.of(event)
+  og.forging('minecraft:iron_sword', [' A ', ' A ', ' B '], {
+    A: {item: 'overgeared:heated_iron_ingot', requires_heated: true},
+    B: 'minecraft:stick'
+  }).tier('iron').hammering(4).blueprint('sword').requiresBlueprint(true)
+
+  og.alloySmelting('2x overgeared:crude_steel', ['minecraft:iron_ingot', 'minecraft:coal'])
+  og.casting('minecraft:copper_axe', {copper: 27}, 'axe').needPolishing(true)
+  og.cooling('minecraft:iron_ingot', 'overgeared:heated_iron_ingot')
+  og.rockKnapping('minecraft:flint', 'minecraft:cobblestone', ['xx ', 'x  ', '   ']).id('mypack:flint')
+})
+```
+
+| Method | Required values (in order) | Chained methods |
+|---|---|---|
+| `forging` | result, pattern, key | `tier`, `hammering`, `blueprint` (a type or a list), `requiresBlueprint`, `hasQuality`, `needsMinigame`, `hasPolishing`, `needQuenching`, `showNotification`, `minimumQuality`, `qualityDifficulty`, `resultFailed`, `category` |
+| `rockKnapping` | result, ingredient, pattern (`x` = chipped spot) | `mirrored` |
+| `fletching` | result | `tip`, `shaft`, `feather`, `potion`, `resultTipped`, `resultLingering`, `tippedTag`, `lingeringTag` |
+| `alloySmelting` (up to 4), `netherAlloySmelting` (up to 9) | result, ingredients | `experience`, `cookingTime`, `category`, `group` |
+| `shapedAlloySmelting`, `shapedNetherAlloySmelting` | result, pattern, key | `experience`, `cookingTime`, `category`, `group` |
+| `casting`, `castSmelting`, `castBlasting` | result, `{material: amount}`, tool type | `needPolishing`, `experience`, `cookingTime`, `category`, `group` |
+| `cooling`, `grinding` | output, input | |
+| `itemToTooltype` | item, tool type | |
+| `craftingShapeless` | result, ingredients | `category`, `group` |
+| `nbtSmelting`, `nbtBlasting`, `campfireHeating` | result, ingredient | `experience`, `cookingTime`, `category`, `group` |
+| `craftingCloning`, `craftingCast`, `craftingInitialCast` | (none) | `category` |
+
+- Every recipe also takes `.id('mypack:name')`. Without it, ModJS picks an id under `modjs:`.
+- Settings you leave out aren't written, so the defaults from [[Datapacks and Recipes]] apply. A method the recipe type doesn't have, like `.tier()` on `cooling`, is a script error.
+- Ingredient flags work as with KubeJS: `requires_heated` and `transfer_nbt` on forging keys, and `remainder` and `durability_decrease` on shapeless ingredients. They only work on a single item or tag.
+- ModJS's own `event.remove({type: 'overgeared:forging'})`, `replaceInput` and `replaceOutput` work on Overgeared recipes too.
+
+### Anvil tiers
+
+`StartupEvents.overgearedAnvilTiers` takes the same `add`, `get`, `remove` and `getIds` calls, and the same tier methods, as the [KubeJS event](#anvil-tiers):
+
+```js
+// modjs/startup_scripts/anvil_tiers.js
+StartupEvents.overgearedAnvilTiers(event => {
+  event.add('mythril').aliases('above_c')
+    .hammerTag('overgeared:mythril_smithing_hammers')
+    .baseTag('overgeared:mythril_anvil_bases')
+  event.get('tier_a').enabled(true)
+  event.remove('tier_b')
+})
+```
+
+The server and every client need the same startup scripts.
 
 ## Other mods' metals
 

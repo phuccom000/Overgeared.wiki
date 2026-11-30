@@ -61,7 +61,7 @@ Rules:
 - The file is read **once at startup**, because each tier is a registered block. Restart the game after changing it.
 - **The server and every client must have the same tier list**, or players can't join.
 - On first start the `enabled` value of Tier A and Tier B is taken from the old `enableTierA` / `enableTierB` options, if your main config still has them.
-- With KubeJS, startup scripts can also add, change or remove tiers. See [KubeJS](Mod-Compatibility#anvil-tiers).
+- With KubeJS (🟦🟩) or ModJS (🟪 NeoForge), startup scripts can also add, change or remove tiers. See [KubeJS](Mod-Compatibility#anvil-tiers) and [ModJS](Mod-Compatibility#modjs-).
 
 ### Adding a tier
 

@@ -244,9 +244,11 @@ See [Items and Blocks](Items-and-Blocks#tags). Common examples:
 - Add heated ingots from another mod to `overgeared:heated_metals`, plus a cooling recipe.
 - Add blocks to `overgeared:tier_a_anvil_bases` / `tier_b_anvil_bases` and set `"enabled": true` for that tier in the [anvil tier file](Smithing-Anvils#the-tier-file) to use Tier A/B anvils.
 
-## KubeJS
+## KubeJS and ModJS
 
 Every Overgeared recipe type has a KubeJS builder, such as `event.recipes.overgeared.forging(...)`. See [KubeJS on the Mod Compatibility page](Mod-Compatibility#kubejs). `event.custom({...})` with the JSON above also still works.
+
+🟪 **26.3 NeoForge:** use ModJS instead, with `OvergearedRecipes.of(event).forging(...)`. See [ModJS](Mod-Compatibility#modjs-).
 
 ### Villager trades 🟪
 On 🟪 **26.3**, Overgeared's villager trades are datapack files in `data/overgeared/villager_trade/<profession>/<level>/`. The vanilla tags `data/minecraft/tags/villager_trade/<profession>/level_<n>.json` add them to villagers. They use the vanilla villager trade format:

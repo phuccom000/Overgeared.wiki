@@ -112,7 +112,7 @@ Each section has the keys `zoneStartingSize`, `zoneShrinkFactor`, `minPerfectZon
 | `durability` | `1.0` | Global durability multiplier |
 | `base_durability_blacklist` | flint and steel, … | Items or `#tags` skipped by the multiplier |
 | `grindingToggle` | `true` | Repair durability on a grindstone |
-| `grindingBlacklist` | elytra, wooden tongs, fired tool cast | Items or `#tags` that can't be repaired by grinding |
+| `grindingBlacklist` | elytra, wooden tongs, clay tool cast | Items or `#tags` that can't be repaired by grinding |
 | `durabilityReduce` | `0.05` | Max-durability loss per grind |
 | `damageRestore` | `0.1` | Durability restored per grind |
 
@@ -149,10 +149,10 @@ Each section has the keys `zoneStartingSize`, `zoneShrinkFactor`, `minPerfectZon
 | Key | Default |
 |---|---|
 | `enableQualityBreakSystem` | `true` |
-| `qualityBreakBlacklist` 🟦 | flint and steel, fired tool cast |
+| `qualityBreakBlacklist` 🟦 | flint and steel, clay tool cast |
 | `breakChancePoor` | `1.0` |
 | `breakChanceWell` | `0.5` |
-| `breakChanceExpert` | `0.75` |
+| `breakChanceExpert` | `0.25` |
 | `breakChancePerfect` | `0.0` |
 | `breakChanceMaster` | `0.0` |
 

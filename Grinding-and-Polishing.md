@@ -27,7 +27,7 @@ Damaged items can be repaired on the grindstone:
 | Config | Default | Effect |
 |---|---|---|
 | `grindingToggle` | `true` | Turns durability repair on or off |
-| `grindingBlacklist` | elytra, wooden tongs, fired tool cast | Items or `#tags` that can't be repaired this way |
+| `grindingBlacklist` | elytra, wooden tongs, clay tool cast | Items or `#tags` that can't be repaired this way |
 | `damageRestore` | 0.1 | Fraction of durability restored per grind |
 | `durabilityReduce` | 0.05 | Fraction of max durability lost per grind |
 
