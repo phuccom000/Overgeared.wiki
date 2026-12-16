@@ -20,4 +20,5 @@
 - [[Commands]]
 - [[Datapacks and Recipes]]
 - [[Mod Compatibility]]
+- [[KubeJS and ModJS]]
 - [[Version Differences]]

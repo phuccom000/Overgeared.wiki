@@ -246,9 +246,9 @@ See [Items and Blocks](Items-and-Blocks#tags). Common examples:
 
 ## KubeJS and ModJS
 
-Every Overgeared recipe type has a KubeJS builder, such as `event.recipes.overgeared.forging(...)`. See [KubeJS on the Mod Compatibility page](Mod-Compatibility#kubejs). `event.custom({...})` with the JSON above also still works.
+Every Overgeared recipe type has a KubeJS builder, such as `event.recipes.overgeared.forging(...)`. See [[KubeJS and ModJS]] for an example of each type. `event.custom({...})` with the JSON above also still works.
 
-🟪 **26.3 NeoForge:** use ModJS instead, with `OvergearedRecipes.of(event).forging(...)`. See [ModJS](Mod-Compatibility#modjs-).
+🟪 **26.3 NeoForge:** use ModJS instead, with `OvergearedRecipes.of(event).forging(...)`. See [[KubeJS and ModJS]].
 
 ### Villager trades 🟪
 On 🟪 **26.3**, Overgeared's villager trades are datapack files in `data/overgeared/villager_trade/<profession>/<level>/`. The vanilla tags `data/minecraft/tags/villager_trade/<profession>/level_<n>.json` add them to villagers. They use the vanilla villager trade format:
