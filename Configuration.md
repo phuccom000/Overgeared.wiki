@@ -15,7 +15,7 @@ On 1.21.1 and 26.3 both loaders use the same TOML format, and the files are watc
 
 The smithing anvil tiers have their own file, `config/overgeared-anvil-tiers.json`, on every version and loader. See [Anvil Tiers](#anvil-tiers) below.
 
-Values marked **🟦**, **🟩** or **🟪** exist only in those versions (🟩🟪 means 1.21.1 and 26.3). Everything else is in all of them.
+Values marked **🟦**, **🟩** or **🟪** exist only in those versions (🟩🟪 means 1.21.1 and 26.3, 🟦🟩 means 1.20.1 and 1.21.1). Everything else is in all of them.
 
 ---
 
@@ -57,10 +57,14 @@ Values marked **🟦**, **🟩** or **🟪** exist only in those versions (🟩�
 | `blueprint` | `true` (`false` for stone) | The anvil has a blueprint slot |
 | `hammer_tag` | `overgeared:<id>_smithing_hammers` | Accepted hammers when `enableTieredHammerForging` is on |
 | `base_tag` | `overgeared:<id>_anvil_bases` | Blocks that turn into this anvil |
+| `max_uses` 🟩 | `0` (`64` for stone) | Crafts before the anvil breaks (`0` means never) |
+| `fall_block` 🟩 | none (`minecraft:cobblestone` for stone) | Block the anvil turns into after falling (`""` means it lands as itself) |
 
 `stone` and `iron` are always present (only disable them). Invalid entries are skipped and logged. New tiers need assets and data from a resource pack and datapack. See [Smithing Anvils](Smithing-Anvils#adding-a-tier).
 
-## Stone Smithing Anvil
+## Stone Smithing Anvil 🟦🟪
+On 🟩 1.21.1 these moved into the [anvil tier file](#anvil-tiers) as `max_uses` and `fall_block`, and are copied over from your old config the first time.
+
 | Key | Default | Description |
 |---|---|---|
 | `max_uses` | `64` | Crafts before it breaks (`0` means it never breaks) |
@@ -149,7 +153,7 @@ Each section has the keys `zoneStartingSize`, `zoneShrinkFactor`, `minPerfectZon
 | Key | Default |
 |---|---|
 | `enableQualityBreakSystem` | `true` |
-| `qualityBreakBlacklist` 🟦 | flint and steel, clay tool cast |
+| `qualityBreakBlacklist` 🟦🟩 | flint and steel, clay tool cast |
 | `breakChancePoor` | `1.0` |
 | `breakChanceWell` | `0.5` |
 | `breakChanceExpert` | `0.25` |

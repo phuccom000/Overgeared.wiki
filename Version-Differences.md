@@ -87,8 +87,9 @@ Overgeared is built for **Minecraft 1.20.1**, **1.21.1** and **26.3**, each on t
 | `requireCrouchForForgingGrinding` | ❌ | ✅ (`true`) | ✅ (`true`) |
 | `giveGuideBookOnFirstJoin` | ❌ | ❌ | ✅ (`true`) |
 | `coolingBlockEntityBlacklist` | ❌ | ✅ | ✅ |
-| `qualityBreakBlacklist` | ✅ | ❌ (use the `broken_blacklist` datapack folder) | ❌ (same as 1.21.1) |
+| `qualityBreakBlacklist` | ✅ | ✅ | ❌ (use the `broken_blacklist` datapack folder) |
 | `materialTypes` | ✅ | ❌ removed | ❌ removed |
+| `max_uses` / `enableAnvilToStone` (stone anvil) | ✅ | ❌ moved to the anvil tier file (`max_uses`, `fall_block`) | ✅ |
 | `availableToolTypes` / `castingToolTypes` defaults | No `spear` | No `spear` | Include `spear` |
 | `materialSetting` tags | Forge: `#forge:ingots/…`. Fabric: `#c:…_ingots` | `#c:ingots/…` | `#c:ingots/…` |
 | Knapping chance keys | Labeled as datapack **fallbacks** | Plain values | Plain values |

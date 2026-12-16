@@ -34,7 +34,7 @@ When the quality break system is on (`enableQualityBreakSystem`), an item that h
 
 Items without a quality use the **Well** break chance.
 
-You can exempt items from this in the config (🟦 1.20.1 only, `qualityBreakBlacklist`) or with the `broken_blacklist` datapack folder (both versions).
+You can exempt items from this in the config (🟦🟩 1.20.1 and 1.21.1 only, `qualityBreakBlacklist`) or with the `broken_blacklist` datapack folder (all versions).
 
 ## How quality passes along
 

@@ -10,7 +10,7 @@ The default tiers:
 
 | Anvil | Block ID | How to get it | Notes |
 |---|---|---|---|
-| **Stone Smithing Anvil** | `stone_smithing_anvil` | Sneak and right-click **Stone** (`overgeared:stone_anvil_bases`) | No blueprint slot. Breaks after **64** crafts (`max_uses`). If it falls it turns into cobblestone (`enableAnvilToStone`). |
+| **Stone Smithing Anvil** | `stone_smithing_anvil` | Sneak and right-click **Stone** (`overgeared:stone_anvil_bases`) | No blueprint slot. Breaks after **64** crafts. If it falls it turns into cobblestone. On 🟩 1.21.1 both are set in the tier file (`max_uses`, `fall_block`); on 🟦🟪 they're the config options `max_uses` and `enableAnvilToStone`. |
 | **Smithing Anvil** (iron tier) | `iron_smithing_anvil` | Sneak and right-click a vanilla **Anvil** (`overgeared:iron_anvil_bases`) | The main anvil. Doesn't wear out. |
 | **Tier A Smithing Anvil** | `tier_a_smithing_anvil` | A block in `overgeared:tier_a_anvil_bases` | **Disabled** by default, and the base tag is empty, so modpacks have to fill it |
 | **Tier B Smithing Anvil** | `tier_b_smithing_anvil` | A block in `overgeared:tier_b_anvil_bases` | **Disabled** by default, and the base tag is empty |
@@ -54,6 +54,10 @@ With the default recipes:
 | `blueprint` | `true` (`false` for stone) | Whether the anvil has a blueprint slot. Without one, the anvil can't use blueprints. |
 | `hammer_tag` | `overgeared:<id>_smithing_hammers` | Hammers this anvil accepts when [tiered hammers](#tiered-hammers-optional) are on |
 | `base_tag` | `overgeared:<id>_anvil_bases` | Blocks that turn into this anvil |
+| `max_uses` 🟩 | `0` (`64` for stone) | Crafts before the anvil breaks. `0` means it never breaks. |
+| `fall_block` 🟩 | none (`minecraft:cobblestone` for stone) | The block the anvil turns into when it lands after falling (and drops if it breaks mid-fall). `""` means it lands as itself. |
+
+On 🟩 1.21.1 the stone entry is written as `{ "id": "stone", "enabled": true, "blueprint": false, "max_uses": 64, "fall_block": "minecraft:cobblestone" }`. Apart from its block model, the stone anvil follows the tier file like any other tier, so these fields work on every tier.
 
 Rules:
 - **`stone` and `iron` are required.** If one is missing it's added back as the lowest tier. You can still disable them.
@@ -61,7 +65,8 @@ Rules:
 - The file is read **once at startup**, because each tier is a registered block. Restart the game after changing it.
 - **The server and every client must have the same tier list**, or players can't join.
 - On first start the `enabled` value of Tier A and Tier B is taken from the old `enableTierA` / `enableTierB` options, if your main config still has them.
-- With KubeJS (🟦🟩) or ModJS (🟪 NeoForge), startup scripts can also add, change or remove tiers. See [KubeJS](Mod-Compatibility#anvil-tiers) and [ModJS](Mod-Compatibility#modjs-).
+- 🟩 If the stone entry has neither `max_uses` nor `fall_block`, they're taken from the old `max_uses` / `enableAnvilToStone` options in your main config, and the file is rewritten with them.
+- With KubeJS (🟦🟩) or ModJS (🟪 NeoForge), startup scripts can also add, change or remove tiers. See [KubeJS and ModJS](KubeJS-and-ModJS#anvil-tiers).
 
 ### Adding a tier
 
