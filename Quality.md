@@ -4,10 +4,10 @@ Forged items and parts carry one of five quality levels:
 
 | Quality | Tooltip | Color | Durability × | Mining speed × | Break chance at 0 durability |
 |---|---|---|---|---|---|
-| **Poor** | Poorly Forged | Red | 0.7 | 0.7 | 100% |
-| **Well** | Well Forged | Yellow | 1.0 | 1.0 | 50% |
-| **Expert** | Expertly Forged | Blue | 1.3 | 1.15 | 75% |
-| **Perfect** | Perfectly Forged | Gold | 1.5 | 1.3 | 0% |
+| **Poor** | Poorly Made | Red | 0.7 | 0.7 | 100% |
+| **Well** | Well Made | Yellow | 1.0 | 1.0 | 50% |
+| **Expert** | Expertly Made | Blue | 1.3 | 1.15 | 75% |
+| **Perfect** | Perfectly Made | Gold | 1.5 | 1.3 | 0% |
 | **Master** | Masterwork | Light purple | 1.6 | 1.5 | 0% |
 
 All of these numbers are defaults and can be changed in the [[Configuration]] (*Durability Bonuses*, *Mining Speed Bonuses*, *Item Break Chance*).
